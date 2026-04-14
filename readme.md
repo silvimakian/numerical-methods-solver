@@ -35,5 +35,5 @@ This project uses `sympy` to parse and evaluate mathematical expressions.
 
 You must enter equations using valid Python/SymPy format:
 ##  Example Input
-x**3-x-2
-5*cos(x)+x*2-9
+- x**3-x-2
+- 5*cos(x)+x*2-9
