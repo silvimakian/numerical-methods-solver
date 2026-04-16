@@ -80,43 +80,42 @@ def lari_method(y_sample2, a, b, delta=0.01, verbose=True):
     X=[]
     j=0
     iteration_secant=0
+
     f_a=func(y_sample2, a)
     f_b=func(y_sample2, b)
+
     if verbose==True:
-        
         print(f"at {a} f(a)={f_a}")
         print(f"at {b} f(b)={f_b}")
-    
-    first_der=derivative(y_sample2)
-    second_der=derivative(first_der)
-    i=random.uniform(a, b)
-    i_der1=func(first_der, i)
-    i_der2=func(second_der, i)
-    if verbose==True:
-        print(f"y'={i_der1}")
-        print(f"y''={i_der2}")
-    if (i_der1>0 and i_der2>0) or (i_der1>0 and i_der2<0):
-        X.append(a-(func(y_sample2, a)*(b-a)/(func(y_sample2,b)-func(y_sample2, a))))
-        group=1
-    elif (i_der1<0 and i_der2>0) or (i_der1<0 and i_der2<0):
-        X.append(b-(func(y_sample2, b)*(a-b)/(func(y_sample2, a)-func(y_sample2, b))))
-        group=2
+
+
+    X.append(a)
+    X.append(b)
+
     while True:
-        X_current=X[j]
-        f_val=func(y_sample2, X_current)
-        
-        if group==1:
-            x_next=X_current-(func(y_sample2, X_current)*(a-X_current)/(func(y_sample2, a)-func(y_sample2, X_current)))
-        else:
-            x_next=b-(func(y_sample2, b)*(X_current-b)/(func(y_sample2, X_current)-func(y_sample2, b)))
+        x_prev = X[j]
+        x_curr = X[j+1]
+
+        f_prev = func(y_sample2, x_prev)
+        f_curr = func(y_sample2, x_curr)
+
+   
+        if f_curr - f_prev == 0:
+            return None, None, iteration_secant
+
+        x_next = x_curr - f_curr * (x_curr - x_prev) / (f_curr - f_prev)
+
         X.append(x_next)
-        iteration_secant+=1
+        iteration_secant += 1
+
         if verbose==True:
-            print(f"Iteration {j+1}: x={x_next} f(x)={func(y_sample2, x_next)}")
-        if abs(X[j+1] - X[j]) <= delta:
+            print(f"Iteration {iteration_secant}: x={x_next} f(x)={func(y_sample2, x_next)}")
+
+        if abs(X[-1] - X[-2]) <= delta:
             return round(X[-1], 4), func(y_sample2, round(X[-1], 4)), iteration_secant
-        
+
         j += 1
+
 
 def kiselu_method(y_sample3, a, b, delta=0.01, verbose=True):
     X=[]
